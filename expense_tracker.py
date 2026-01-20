@@ -1,10 +1,8 @@
 import os
 import json
 from datetime import datetime
-
-
 #======================================================================GLOBAL VARIABLES========================================================================
-DATA_FILE = 'expenses.json'
+DATA_FILE = "expenses.json"
 expenses = []
 income = []
 CATEGORIES = ['FOOD' , 'TRANSPORT', 'SNACKS', 'UTILITIES', 'OTHER']
@@ -15,7 +13,6 @@ budgets = {
      'UTILITIES' : 100,
      'OTHER' : 200
      }
-
 """======================================================================MENU======================================================================"""
 def menu():
     print("\n" + "="*60)
