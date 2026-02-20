@@ -70,6 +70,9 @@ def print_banner():
     
 def print_separator():
     print("-"*60)
+
+def press_enter():
+     input("\nPress Enter to continue...")
 """======================================================================MENU======================================================================"""
 def menu():
     print("\n📊 EXPENSES")
@@ -97,6 +100,7 @@ def get_next_id():
           return 1
      else:
           return max(expense['id'] for expense in expenses) + 1
+"""======================================================================INCOME CLASS======================================================================"""
 class Income:
      def __init__(self , income = None):
           self.income = income if income is not None else []   
@@ -107,19 +111,23 @@ class Income:
           return max(inc['id'] for inc in self.income) + 1  
      """======================================================================ADD INCOME======================================================================"""
      def add_income(self):
-          print("\n" + "="*50)
-          print("ADD NEW INCOME")
-          print("="*50)
+          clear_screen()
+          print_banner()
+          print("  ➕  ADD NEW INCOME")
+          print_separator()
+          print()
      #======================================================================AMOUNT======================================================================
           while True:
                try:
                     amount = float(input("Enter amount: ₹"))
                     if amount <= 0:
-                         print("Amount entered must be positive.")
+                         print_slow("Amount entered must be positive.")
+                         press_enter()
                          continue
                     break
                except ValueError:
-                    print("Invalid amount ! Please enter a number.")
+                    print_slow("Invalid amount ! Please enter a number.")
+                    press_enter()
                     continue
      #======================================================================SOURCE======================================================================
           print("\n Common Sources:")
@@ -150,45 +158,53 @@ class Income:
                'description' : description
           }
 
-          income.append(inc)
+          self.income.append(inc)
           data_obj = Data(fernet)
           data_obj.save_data()
 
-          print(f"\n✅ Income added: ₹{amount:.2f} from {source}")
+          print_slow(f"\n✅ Income added: ₹{amount:.2f} from {source}")
      """======================================================================VIEW ALL INCOME======================================================================"""
      def view_all_income(self):  
-          print("\n" + "="*50)
-          print("ALL INCOME RECORDS")
-          print("="*50)
+          clear_screen()
+          print_banner()
+          print("  ➕  VIEW ALL INCOME")
+          print_separator()
+          print()
 
-          if not income:
-               print("No income recorded yet.")
+          if not self.income:
+               print_slow("No income recorded yet.")
+               press_enter()
                return
           total = 0
-          for inc in income:
+          for inc in self.income:
                print(f"ID: {inc['id']} | Date: {inc['date']} | Source: {inc['source']} | Amount: ₹{inc['amount']:.2f} | Description: {inc['description']}")
                total += inc['amount']
 
           print("-"*50)
           print(f"Total Income: ₹{total:.2f}")
+"""======================================================================EXPENSE CLASS======================================================================"""
 class Expense:
      def __init__(self , expenses = None):
           self.expenses = expenses if expenses is not None else []
      """======================================================================ADD EXPENSE======================================================================"""
      def add_expense(self):
-          print("\n" + "="*50)
-          print("ADD NEW EXPENSE")
-          print("="*50)
+          clear_screen()
+          print_banner()
+          print("  ➕  ADD NEW EXPENSE")
+          print_separator()
+          print()
      #======================================================================AMOUNT======================================================================
           while True:
                try:
                     amount = float(input("Enter amount: ₹"))
                     if amount <= 0:
-                         print("Amount entered must be positive")
+                         print_slow("Amount entered must be positive")
+                         press_enter()
                          continue
                     break
                except ValueError:
-                    print("Invalid amount ! Please enter a number.")
+                    print_slow("Invalid amount ! Please enter a number.")
+                    press_enter()
                     continue
      #======================================================================CATEGORY======================================================================     
           print("\n Select Category:")
@@ -201,19 +217,23 @@ class Expense:
                     if 1 <= choice <= len(CATEGORIES):
                          category = CATEGORIES[choice - 1]
                     else:
-                         print("Invalid category choice!")
+                         print_slow("Invalid category choice!")
+                         press_enter()
                          continue
                     break
                except ValueError:
-                    print("Invalid input! Please enter a number.")
+                    print_slow("Invalid input! Please enter a number.")
+                    press_enter()
                     continue
      #======================================================================DESCRIPTION======================================================================
           description = input("Enter description: ")
           if not description:
                description = "No description"
      #======================================================================BUDGET ALERT CHECK======================================================================
-          if not self.check_budget_alert(category , amount):
-               print("\n❌ Expense not added.\n")
+          bud = Budget(fernet)
+          if not bud.check_budget_alert(category , amount):
+               print_slow("\n❌ Expense not added.\n")
+               press_enter()
                return
      #======================================================================EXPENSE DICTIONARY======================================================================
           self.expense = {
@@ -232,12 +252,15 @@ class Expense:
           print(f"₹{amount:.2f} | {category} | {description}")
      """======================================================================VIEW EXPENSES======================================================================"""
      def view_all_expenses(self):
-          print("\n" + "="*50)
-          print("ALL EXPENSES")
-          print("="*50)
+          clear_screen()
+          print_banner()
+          print("VIEW ALL EXPENSES")
+          print_separator()
+          print()
 
-          if not expenses:
-               print("No expenses recorded yet.")
+          if not self.expenses:
+               print_slow("No expenses recorded yet.")
+               press_enter()
                return
           total = 0
           for expense in expenses:
@@ -248,16 +271,19 @@ class Expense:
           print(f"Total Expenses: ₹{total:.2f}")
      """======================================================================VIEW EXPENSES BY CATEGORY======================================================================"""
      def view_expenses_by_category(self):
-          print("\n" + "="*50)
+          clear_screen()
+          print_banner()
           print("VIEW EXPENSES BY CATEGORY")
-          print("="*50)
+          print_separator()
+          print()
 
-          if not expenses:
-               print("No expenses recorded yet.")
+          if not self.expenses:
+               print_slow("No expenses recorded yet.")
+               press_enter()
                return
      #======================================================================GROUPING BY CATEGORY======================================================================     
           by_category = {}
-          for expense in expenses:
+          for expense in self.expenses:
                category = expense['category']
                if category not in by_category:
                     by_category[category] = []
@@ -281,12 +307,15 @@ class Expense:
           print(f"GRAND TOTAL: ₹{grand_total:.2f}")   
      """======================================================================MONTHLY SUMMARY======================================================================"""
      def monthly_expense_summary(self):
-          print("\n" + "="*50)
-          print("MONTHLY EXPENSE SUMMARY")
-          print("="*50)
+          clear_screen()
+          print_banner()
+          print("VIEW MONTHLY EXPENSE SUMMARY")
+          print_separator()
+          print()
 
-          if not expenses:
-               print("No expenses recorded yet.")
+          if not self.expenses:
+               print_slow("No expenses recorded yet.")
+               press_enter()
                return
           
           current_date = datetime.now()
@@ -294,7 +323,7 @@ class Expense:
           month_name = current_date.strftime("%B %Y")
      #======================================================================FILTERING EXPENSES======================================================================
           monthly_expense = [
-               e for e in expenses
+               e for e in self.expenses
                if e['date'].startswith(current_month)
           ]
           
@@ -314,12 +343,15 @@ class Expense:
           print(f"Total Expenses for {month_name}: ₹{total:.2f}")
      """======================================================================DELETE EXPENSE======================================================================"""
      def delete_expense(self):
-          print("\n" + "="*50)
-          print("DELETE EXPENSE")
-          print("="*50)
+          clear_screen()
+          print_banner()
+          print("DELETE AN EXPENSE")
+          print_separator()
+          print()
 
-          if not expenses:
-               print("No expense to delete.")
+          if not self.expenses:
+               print_slow("No expense to delete.")
+               press_enter()
                return
           
           self.view_all_expenses()
@@ -332,25 +364,28 @@ class Expense:
                     return
                
                # Find and remove expense
-               for i, expense in enumerate(expenses):
+               for i, expense in enumerate(self.expenses):
                     if expense['id'] == expense_id:
-                         deleted = expenses.pop(i)
+                         deleted = self.expenses.pop(i)
                          data_obj = Data()
                          data_obj.save_data()
                          print(f"\n✓ Deleted: ₹{deleted['amount']:.2f} | {deleted['category']}")
                          return
                
-               print(f"No expense found with ID {expense_id}")
+               print_slow(f"No expense found with ID {expense_id}")
           
           except ValueError:
-               print("Invalid input!")
+               print_slow("Invalid input!")
      """======================================================================EDIT EXPENSE======================================================================"""
      def edit_expense(self):
-          print("\n" + "="*50)
-          print("✏️  EDIT EXPENSE")
-          print("="*50)
-          if not expenses:
-                    print("No expenses to edit. \n")
+          clear_screen()
+          print_banner()
+          print("EDIT AN EXPENSE")
+          print_separator()
+          print()
+          if not self.expenses:
+                    print_slow("No expenses to edit. \n")
+                    press_enter()
                     return
      #======================================================================SHOW ALL EXPENSES======================================================================
           self.view_all_expenses()
@@ -359,16 +394,18 @@ class Expense:
                expense_id = int(input("\nEnter expense ID to edit (0 to cancel): "))
 
                if expense_id == 0:
-                    print("Cancelled.\n")
+                    print_slow("Cancelled.\n")
+                    press_enter()
                     return
      #======================================================================FIND EXPENSE======================================================================
                expense = None
-               for exp in expenses:
+               for exp in self.expenses:
                     if exp['id'] == expense_id:
                          expense = exp
                          break
                if not expense:
-                    print(f"❌ No expense found with ID {expense_id}\n")
+                    print_slow(f"❌ No expense found with ID {expense_id}\n")
+                    press_enter()
                     return
      #======================================================================SHOW CURRENT EXPENSE======================================================================
                print("\n Current Expense: ")
@@ -387,7 +424,8 @@ class Expense:
                choice = int(input("\n Choose option: "))
                try:
                     if choice == 0:
-                         print("Cancelled. \n")
+                         print_slow("Cancelled. \n")
+                         press_enter()
                          return
      #======================================================================EDIT AMOUNT======================================================================
                     if choice in [1, 4]:
@@ -398,9 +436,9 @@ class Expense:
                                    if amount > 0:
                                         expense['amount'] = amount
                                    else:
-                                        print("⚠️  Amount must be positive! Keeping current.")
+                                        print_slow("⚠️  Amount must be positive! Keeping current.")
                               except ValueError:
-                                   print("⚠️  Invalid amount! Keeping current.")
+                                   print_slow("⚠️  Invalid amount! Keeping current.")
      #======================================================================EDIT CATEGORY======================================================================                           
                     if choice in [2, 4]:
                          print("\nCategories:")
@@ -414,16 +452,16 @@ class Expense:
                                    if 0 <= cat_idx < len(CATEGORIES):
                                         expense['category'] = CATEGORIES[cat_idx]
                                    else:
-                                        print("⚠️  Invalid category choice! Keeping current.")
+                                        print_slow("⚠️  Invalid category choice! Keeping current.")
                               except ValueError:
-                                   print("⚠️  Invalid input! Keeping current.")
+                                   print_slow("⚠️  Invalid input! Keeping current.")
      #======================================================================EDIT DESCRIPTION======================================================================
                     if choice in [3, 4]:
                          new_desc = input(f"New Description (current: {expense['description']}): ")
                          if new_desc.strip():
                               expense['description'] = new_desc
                except ValueError:
-                    print("❌ Invalid choice! No changes made.\n")
+                    print_slow("❌ Invalid choice! No changes made.\n")
                     return
      #======================================================================SAVE CHANGES======================================================================
                data_obj = Data()
@@ -435,15 +473,18 @@ class Expense:
                print(f"  Category:    {expense['category']}")
                print(f"  Description: {expense['description']}\n")
           except ValueError:
-               print("❌ Invalid input! \n")
+               print_slow("❌ Invalid input! \n")
+"""======================================================================BUDGET CLASS======================================================================"""
 class Budget:
      def __init__(self):
           pass
      """======================================================================SET BUDGET======================================================================"""
      def set_budget(self):
-          print("\n" + "="*50)
-          print("SET MONTHLY BUDGETS")
-          print("="*50)
+          clear_screen()
+          print_banner()
+          print("SET BUDGETS FOR CATEGORIES")
+          print_separator()
+          print()
 
           print("Current Budgets:")
           for category in CATEGORIES:
@@ -458,12 +499,12 @@ class Budget:
                     try:
                          new_budget = float(user_input)
                          if  new_budget < 0:
-                              print("  ⚠️  Budget must be positive! Keeping current.")
+                              print_slow("  ⚠️  Budget must be positive! Keeping current.")
                          else:
                               budgets[category] = new_budget
-                              print(f"  ✓ Updated {category} budget to ₹{new_budget:.2f}")
+                              print_slow(f"  ✓ Updated {category} budget to ₹{new_budget:.2f}")
                     except ValueError:
-                         print("  ⚠️  Invalid input! Keeping current budget.")
+                         print_slow("  ⚠️  Invalid input! Keeping current budget.")
      """======================================================================GET CATEGORY SPENDING======================================================================"""
      def get_category_spending(self, category , month = None):
           if month is None:
@@ -475,10 +516,11 @@ class Budget:
           return total
      """======================================================================SHOW BUDGET STATUS======================================================================"""
      def show_budget_status(self):
-          print("\n" + "="*50)
-          print("BUDGET STATUS - " + datetime.now().strftime("%B %Y"))
-          print("="*50)
-
+          clear_screen()
+          print_banner()
+          print("BUDGET STATUS")
+          print_separator()
+          print()
           current_month = datetime.now().strftime("%Y-%m")
 
           for category in CATEGORIES:
@@ -518,25 +560,27 @@ class Budget:
           percentage = (new_total / budget) * 100 if budget > 0 else 0
 
           if percentage >= 100:
-               print(f"\n❌ WARNING : This expense will put you OVER your set budget!")
+               print_slow(f"\n❌ WARNING : This expense will put you OVER your set budget!")
                print(f"   BUDGET: ₹{budget:.2f} | SPENT: ₹{current_spent:.2f} | AFTER THIS: ₹{new_total:.2f} ({percentage:.1f}%)")
                confirm = input("   Do you still want to add this expense? (y/n): ")
                return confirm.lower() == 'y'
           elif percentage >= 80:
-               print(f"\n⚠️  WARNING : This expense will bring you {percentage:.1f}% close to your budget limit!")
+               print_slow(f"\n⚠️  WARNING : This expense will bring you {percentage:.1f}% close to your budget limit!")
                print(f"   BUDGET: ₹{budget:.2f} | SPENT: ₹{current_spent:.2f} | AFTER THIS: ₹{new_total:.2f} ({percentage:.1f}%)")
                return True
           
           return True
+"""======================================================================ANALYTICS CLASS======================================================================"""
 class Analytics:
      def __init__(self):
           pass
      """======================================================================SHOW ANALYTICS======================================================================"""
      def show_analytics(self):
-          """Display comprehensive analytics"""
-          print("\n" + "="*60)
-          print("📊 DATA ANALYTICS")
-          print("="*60 + "\n")
+          clear_screen()
+          print_banner()
+          print("EXPENSE ANALYTICS")
+          print_separator()
+          print()
           
           if not expenses:
                print("No expenses to analyze.\n")
@@ -605,11 +649,11 @@ class Analytics:
           print()
      """======================================================================SPENDING TRENDS======================================================================"""
      def show_spending_trends(self):
-          """Show month-by-month spending trends"""
-          print("\n" + "="*60)
-          print("📈 SPENDING TRENDS")
-          print("="*60 + "\n")
-          
+          clear_screen()
+          print_banner()
+          print("SPENDING TRENDS")
+          print_separator()
+          print()
           if not expenses:
                print("No data to analyze.\n")
                return
@@ -652,10 +696,11 @@ class Analytics:
           print()
      """======================================================================FINANCIAL DASHBOARD======================================================================"""
      def show_financial_dashboard(self):
-          print("\n" + "="*50)
-          print("📊 FINANCIAL DASHBOARD")
-          print("="*50)
-
+          clear_screen()
+          print_banner()
+          print("FINANCIAL DASHBOARD")
+          print_separator()
+          print()
           current_month = datetime.now().strftime("%Y-%m")
      #======================================================================CALCULATE INCOME======================================================================
           monthly_income = sum(inc['amount'] for inc in income if inc['date'].startswith(current_month))
@@ -715,6 +760,7 @@ class Analytics:
                health = "🔴 Alert! You're spending more than you earn."
           
           print(f"💡 Financial Health: {health}\n")
+"""======================================================================DATA CLASS======================================================================"""
 class Data:
      def __init__(self , fernet):
           self.fernet = fernet
@@ -764,6 +810,7 @@ class Data:
                print("✅ Data saved successfully.")
           except Exception as e:
                print(f"❌ Error saving data: {e}")
+"""======================================================================MASTER PASSWORD CLASS======================================================================"""
 class MasterPassword:
     def __init__(self, password, salt):
 
@@ -863,6 +910,7 @@ class MasterPassword:
                     print("❌ Too many failed attempts. Exiting for security.")
                     return None
         return None
+"""======================================================================ENCRYPTION CLASS======================================================================"""
 class Encryption:   
     def __init__(self, password, salt):
 
