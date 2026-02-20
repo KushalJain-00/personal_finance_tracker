@@ -1,0 +1,13 @@
+# Personal Expense Tracker - Dependencies
+
+# Core encryption library (required)
+cryptography>=41.0.0
+
+# Optional: For development and testing
+# pytest>=7.4.0
+
+# Future enhancements (uncomment when implementing):
+# pandas>=2.0.0          # For data analysis and export
+# matplotlib>=3.7.0      # For graphical charts
+# reportlab>=4.0.0       # For PDF report generation
+# openpyxl>=3.1.0        # For Excel export

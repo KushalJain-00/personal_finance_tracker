@@ -1,77 +1,58 @@
-# 💰 Personal Finance Tracker
+# 💰 Personal Expense Tracker
 
-A comprehensive command-line application for managing personal finances with expense tracking, income management, budget alerts, and financial analytics.
+A production-ready, secure CLI application for managing personal finances with military-grade encryption. Track expenses, income, budgets, and financial trends—all protected by a master password with zero-knowledge architecture.
 
-![Python Version](https://img.shields.io/badge/python-3.6%2B-blue)
+![Python Version](https://img.shields.io/badge/python-3.7%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Status](https://img.shields.io/badge/status-active-success)
-
-## 📋 Table of Contents
-
-- [Features](#features)
-- [Demo](#demo)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Project Structure](#project-structure)
-- [Technologies Used](#technologies-used)
-- [Key Learnings](#key-learnings)
-- [Future Enhancements](#future-enhancements)
-- [Contributing](#contributing)
-- [License](#license)
-- [Contact](#contact)
+![Security](https://img.shields.io/badge/security-AES--128-red)
+![Status](https://img.shields.io/badge/status-production--ready-success)
 
 ## ✨ Features
 
 ### 💸 Expense Management
-- **Add Expenses** - Record expenses with amount, category, and description
-- **View All Expenses** - Display complete expense history with totals
-- **Edit Expenses** - Modify existing expense details (amount, category, description)
-- **Delete Expenses** - Remove unwanted expense entries
-- **Category Breakdown** - Group and analyze expenses by category
-- **Monthly Summaries** - View spending for current month
+- **Add Expenses** - Track spending with categories, amounts, and descriptions
+- **View All** - Display complete expense history with totals
+- **Edit Expenses** - Modify existing entries
+- **Delete Expenses** - Remove unwanted entries with confirmation
+- **Category Filtering** - View expenses by specific categories
+- **Monthly Summaries** - Automatic month-by-month breakdowns
 
 ### 💵 Income Tracking
-- **Add Income** - Record income from various sources (Salary, Freelance, Investments, etc.)
-- **View Income** - Display all income records with totals
-- **Source Management** - Track income from multiple sources
+- **Multiple Sources** - Track salary, freelance, investments, pocket money
+- **Complete History** - View all income records with totals
+- **Source-Based Analysis** - See income breakdown by source
 
 ### 📊 Budget Management
-- **Set Budgets** - Define monthly spending limits for each category
-- **Budget Alerts** - Get warnings when approaching or exceeding budget limits
-- **Budget Status** - Visual dashboard showing budget usage with progress bars
-- **Smart Confirmations** - Confirm expenses that exceed budget limits
+- **Set Category Budgets** - Define spending limits per category
+- **Real-Time Status** - Live budget tracking with visual indicators
+- **Overspending Alerts** - Automatic warnings when approaching/exceeding limits
+- **Progress Bars** - Visual budget consumption tracking
 
 ### 📈 Analytics & Insights
-- **Data Analytics** - Comprehensive statistics including:
-  - Total expenses and transaction count
-  - Average expense per transaction
-  - Highest and lowest expenses
-  - Category-wise spending breakdown with percentages
-  - Visual progress bars for category spending
-- **Spending Trends** - Month-by-month spending analysis with:
-  - Visual bar charts
-  - Percentage changes from previous months
-  - Spending increase/decrease indicators
-- **Financial Dashboard** - Complete financial overview showing:
-  - Monthly and total income
-  - Monthly and total expenses
-  - Savings calculations
-  - Savings rate percentage
-  - Financial health indicators
-  - Income distribution visualization
+- **Spending Trends** - Week-by-week and month-by-month analysis
+- **Category Breakdown** - See where your money goes
+- **Financial Dashboard** - Comprehensive overview with health indicators
+- **Savings Rate** - Track how much you're saving vs spending
 
-### 🎨 User Experience
-- Color-coded status indicators (🔴 Over budget, 🟡 Warning, 🟢 Good)
-- Visual progress bars for budgets and categories
-- Emoji indicators for better readability
-- Comprehensive error handling and input validation
-- User-friendly menu system
+### 🔐 Security
+- **Master Password Protection** - One password secures all your data
+- **AES-128 Encryption** - Military-grade Fernet encryption
+- **PBKDF2 Key Derivation** - 100,000 iterations for maximum security
+- **Zero-Knowledge Architecture** - Master password never stored
+- **Timing Attack Protection** - Constant-time password comparison
+- **Platform-Specific Input** - Windows password masking with asterisks
 
-## 🎬 Demo
+## 🖼️ Preview
 
 ```
-💰 Welcome to Personal Expense Tracker!
-Loaded 15 expenses
+╔══════════════════════════════════════════════════════════╗
+║                                                          ║
+║                   FINANCIAL TRACKER                      ║
+║                        v3.0                              ║
+║                                                          ║
+║            SECURE FINANCIAL TRACKER CLI APP              ║
+║                                                          ║
+╚══════════════════════════════════════════════════════════╝
 
 ============================================================
 💰 EXPENSE TRACKER v3.0
@@ -100,102 +81,151 @@ Loaded 15 expenses
 ============================================================
 ```
 
-### Budget Status Example:
-```
-FOOD
-  Budget:    ₹500.00
-  Spent:     ₹450.00
-  Remaining: ₹50.00
-  [████████████████████████░░░░░░] 90.0% - ⚠️  Warning
-```
-
-### Analytics Example:
-```
-📊 CATEGORY BREAKDOWN
-------------------------------------------------------------
-FOOD         ₹4,500.00 [██████████████████░░░░░░░░░░░░] 45.0%
-TRANSPORT    ₹2,500.00 [██████████░░░░░░░░░░░░░░░░░░░░] 25.0%
-UTILITIES    ₹1,500.00 [██████░░░░░░░░░░░░░░░░░░░░░░░░] 15.0%
-```
-
-## 🚀 Installation
+## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.6 or higher
-- No external dependencies required (uses Python standard library only!)
+- Python 3.7 or higher
+- pip package manager
 
-### Steps
+### Installation
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/expense-tracker.git
-   cd expense-tracker
-   ```
+**1. Clone the repository**
+```bash
+git clone https://github.com/KushalJain-00/personal_finance_tracker.git
+cd personal_finance_tracker
+```
 
-2. **Run the application**
-   ```bash
-   python expense_tracker.py
-   ```
+**2. Install dependencies**
+```bash
+pip install cryptography
+```
 
-That's it! No pip install needed - everything uses Python's standard library.
-
-## 📖 Usage
-
-### Starting the Application
+**3. Run the application**
 ```bash
 python expense_tracker.py
 ```
 
+### First Time Setup
+
+On first run, you'll create a **master password**:
+
+```
+🔐 CREATE MASTER PASSWORD
+
+Requirements:
+  • At least 8 characters
+  • One uppercase letter (A-Z)
+  • One lowercase letter (a-z)
+  • One number (0-9)
+  • One special character (!@#$...)
+
+Enter master password: ********
+Confirm master password: ********
+
+✅ Master password created successfully!
+```
+
+⚠️ **CRITICAL:** If you forget your master password, your data **CANNOT** be recovered!
+
+## 📖 Usage Guide
+
 ### Adding an Expense
-1. Select option `1` from the main menu
-2. Enter the amount (must be positive)
-3. Choose a category (1-5)
-4. Enter a description
-5. Confirm if budget alert appears
+
+```
+1. Select "Add Expense" from menu
+2. Enter amount: ₹500
+3. Choose category: 
+   1. FOOD
+   2. TRANSPORT
+   3. SNACKS
+   4. UTILITIES
+   5. OTHER
+4. Enter description: "Lunch at restaurant"
+5. ✅ Expense added!
+```
 
 ### Setting Budgets
-1. Select option `10` from the main menu
-2. Enter new budget amounts for each category
-3. Press Enter to keep current budget for any category
+
+```
+1. Select "Set Budgets"
+2. Choose category: FOOD
+3. Enter monthly budget: ₹5000
+4. Budget set! System will track spending and alert you
+```
 
 ### Viewing Analytics
-1. Select option `11` for comprehensive data analytics
-2. Select option `12` for month-by-month spending trends
-3. Select option `13` for financial dashboard with savings
 
-### Managing Income
-1. Select option `7` to add income
-2. Choose income source or enter custom source
-3. Add optional description
+**Data Analytics** shows:
+- Total expenses by category
+- Spending percentages
+- Visual bar charts
+- Category-wise summaries
 
-## 📁 Project Structure
+**Spending Trends** shows:
+- Weekly spending patterns
+- Monthly comparisons
+- Trend analysis
+- Growth/reduction metrics
+
+**Financial Dashboard** shows:
+- Total income vs expenses
+- Current savings
+- Savings rate
+- Financial health indicator
+
+## 🔧 Technical Details
+
+### Encryption Specification
+
+| Component | Implementation |
+|-----------|---------------|
+| **Symmetric Encryption** | Fernet (AES-128 CBC + HMAC) |
+| **Key Derivation** | PBKDF2-HMAC-SHA256, 100,000 iterations |
+| **Master Password Hash** | PBKDF2-HMAC-SHA256 with random 32-byte salt |
+| **Password Comparison** | Constant-time with `hmac.compare_digest()` |
+| **Data Integrity** | Authenticated encryption (detects tampering) |
+
+### Categories
+
+**Pre-defined categories:**
+- 🍔 FOOD - Groceries, restaurants, dining
+- 🚗 TRANSPORT - Fuel, public transit, ride-sharing
+- 🍿 SNACKS - Coffee, snacks, treats
+- 💡 UTILITIES - Bills, subscriptions, services
+- 📦 OTHER - Miscellaneous expenses
+
+### File Structure
 
 ```
-expense-tracker/
-│
-├── expense_tracker.py       # Main application file
-├── expenses.json           # Data storage (auto-created)
-├── README.md              # This file
-└── LICENSE                # MIT License (optional)
+personal-finance-tracker/
+├── expense_tracker.py        # Main application
+├── migrate_expenses.py       # Data migration tool
+├── expenses.json             # Encrypted data storage (auto-created)
+├── master.key               # Master password hash (auto-created)
+├── README.md                # Documentation
+├── CHANGELOG.md             # Version history
+└── .gitignore              # Git ignore rules
 ```
 
-### Data Storage
-All data is stored in `expenses.json` with the following structure:
+### Data Storage Format
+
+**Encrypted File (expenses.json):**
 ```json
+// Stored as encrypted binary, decrypts to:
 {
   "expenses": [
     {
       "id": 1,
-      "date": "2025-01-15 14:30:00",
+      "date": "2026-02-20 14:30:45",
       "amount": 500.0,
       "category": "FOOD",
-      "description": "Groceries"
+      "description": "Lunch at restaurant"
     }
   ],
   "income": [
     {
       "id": 1,
-      "date": "2025-01-01 09:00:00",
+      "date": "2026-02-01 09:00:00",
       "amount": 50000.0,
       "source": "Salary",
       "description": "Monthly salary"
@@ -203,120 +233,298 @@ All data is stored in `expenses.json` with the following structure:
   ],
   "budgets": {
     "FOOD": 5000,
-    "TRANSPORT": 3000,
-    "SNACKS": 2000,
-    "UTILITIES": 4000,
-    "OTHER": 2000
+    "TRANSPORT": 3000
   }
 }
 ```
 
-## 🛠️ Technologies Used
+## 🔒 Security Features
 
-- **Python 3** - Core programming language
-- **json** - Data persistence
-- **datetime** - Date and time handling
-- **os** - File operations
+### What Makes This Secure?
 
-### Why No External Dependencies?
-This project intentionally uses only Python's standard library to:
-- Demonstrate proficiency with core Python
-- Ensure easy installation and portability
-- Minimize dependency management
-- Show understanding of fundamental concepts
+1. **Military-Grade Encryption**
+   - AES-128 approved by NSA for classified data
+   - Fernet provides authenticated encryption
 
-## 🎓 Key Learnings
+2. **Proper Key Derivation**
+   - 100,000 PBKDF2 iterations (intentionally slow)
+   - Each derivation takes ~100ms
+   - Prevents brute-force attacks
 
-### Technical Skills Developed
-- **Data Structures**: Complex nested dictionaries and lists for data management
-- **File I/O**: JSON serialization and deserialization with error handling
-- **Input Validation**: Robust validation with while loops and try-except blocks
-- **Data Analysis**: Calculations for trends, percentages, and aggregations
-- **String Formatting**: f-strings and alignment for visual displays
-- **Error Handling**: Comprehensive try-except blocks for user input
-- **Code Organization**: Modular function design with clear separation of concerns
+3. **Timing Attack Protection**
+   - Uses `hmac.compare_digest()` for constant-time comparison
+   - Prevents password guessing through timing analysis
 
-### Software Development Practices
-- **Iterative Development**: Built features incrementally
-- **Code Review**: Fixed bugs through systematic review
-- **Testing**: Validated edge cases and error conditions
-- **User Experience**: Designed intuitive menus and helpful feedback
-- **Documentation**: Comprehensive code comments and README
+4. **Zero-Knowledge Architecture**
+   - Master password never stored in any form
+   - Only salted hash for verification
+   - Even with all files, data is useless without password
 
-### Problem-Solving Approaches
-- Breaking complex features into smaller functions
-- Handling edge cases (division by zero, empty data, invalid input)
-- Integrating multiple systems (expenses + income + budgets)
-- Creating visual feedback with limited CLI capabilities
+5. **Data Integrity**
+   - Authenticated encryption detects tampering
+   - Modified data won't decrypt
 
-## 🔮 Future Enhancements
+### What This Protects Against
 
-### Planned Features
-- [ ] **Search Functionality** - Search expenses by description or date range
-- [ ] **Export to CSV** - Export data for analysis in Excel/Google Sheets
-- [ ] **Recurring Expenses** - Track and auto-generate recurring expenses
-- [ ] **Multiple Currencies** - Support for different currencies with conversion
-- [ ] **Data Visualization** - Charts using matplotlib or plotly
-- [ ] **Web Interface** - Flask/Django web application
-- [ ] **Database Integration** - SQLite or PostgreSQL for better data management
-- [ ] **Multi-user Support** - User authentication and separate accounts
-- [ ] **Mobile App** - React Native or Flutter mobile version
-- [ ] **Cloud Sync** - Backup data to cloud storage
+| Attack Type | Protection |
+|-------------|-----------|
+| Brute Force | ✅ 100,000 iteration PBKDF2 |
+| Dictionary Attack | ✅ Password strength requirements |
+| Rainbow Tables | ✅ Unique random salt |
+| Timing Attacks | ✅ Constant-time comparison |
+| File Theft | ✅ Strong encryption, no plaintext |
+| Data Tampering | ✅ Authenticated encryption (HMAC) |
 
-### Technical Improvements
-- [ ] Add unit tests using pytest
-- [ ] Implement logging for debugging
-- [ ] Create configuration file for settings
-- [ ] Add data validation schemas
-- [ ] Implement backup/restore functionality
+### What This Does NOT Protect Against
+
+- ❌ **Keyloggers/Malware** - Secure your system first
+- ❌ **Shoulder Surfing** - Be aware of surroundings
+- ❌ **Forgotten Password** - No recovery possible (by design)
+
+## 📊 Budget System
+
+### How Budgets Work
+
+1. **Set Monthly Limits** per category
+2. **Track in Real-Time** as you add expenses
+3. **Visual Indicators** show status:
+   - 🟢 **Green** - Under 75% of budget (healthy)
+   - 🟡 **Yellow** - 75-100% of budget (caution)
+   - 🔴 **Red** - Over budget (alert!)
+
+### Budget Status Display
+
+```
+📊 BUDGET STATUS
+
+FOOD
+Budget: ₹5000 | Spent: ₹3200 (64%)
+[████████████░░░░░░░░] 🟢 Healthy
+
+TRANSPORT
+Budget: ₹3000 | Spent: ₹2800 (93%)
+[██████████████████░░] 🟡 Caution!
+
+SNACKS
+Budget: ₹1000 | Spent: ₹1200 (120%)
+[████████████████████] 🔴 Over Budget!
+```
+
+## 🔄 Data Migration
+
+### Migrating from Unencrypted Version
+
+If you have data from an older unencrypted version:
+
+**1. Run migration script**
+```bash
+python migrate_expenses.py
+```
+
+**2. Follow prompts**
+- Creates timestamped backup
+- Encrypts all existing data
+- Preserves everything
+
+**3. Verify**
+```bash
+python expense_tracker.py
+# Check all data is present
+```
+
+**Features:**
+- ✅ Automatic backup creation
+- ✅ Data verification
+- ✅ Safe rollback if issues
+- ✅ Preserves all expenses, income, budgets
+
+## 🧪 Analytics Examples
+
+### Spending Trends
+
+```
+📊 WEEKLY SPENDING TRENDS
+
+Week 1: ₹4,200  [████████░░]
+Week 2: ₹5,800  [███████████]
+Week 3: ₹3,900  [███████░░░]
+Week 4: ₹6,200  [████████████]
+
+Average: ₹5,025/week
+Trend: ↗ Increasing
+```
+
+### Financial Dashboard
+
+```
+💰 FINANCIAL DASHBOARD
+
+Total Income:    ₹50,000
+Total Expenses:  ₹32,450
+Current Savings: ₹17,550
+Savings Rate:    35%
+
+💡 Financial Health: 🟢 Excellent! You're saving well.
+
+Top Spending Categories:
+1. FOOD      - ₹12,500 (38%)
+2. TRANSPORT - ₹8,200 (25%)
+3. UTILITIES - ₹6,300 (19%)
+```
+
+## 🎯 Common Use Cases
+
+### Monthly Budget Planning
+1. Set budgets for all categories
+2. Track spending throughout month
+3. Review budget status regularly
+4. Adjust spending based on alerts
+
+### Income/Expense Analysis
+1. Add all income sources
+2. Track all expenses
+3. View financial dashboard
+4. Monitor savings rate
+
+### Spending Pattern Analysis
+1. Use "Spending Trends" feature
+2. Identify high-spending periods
+3. Compare month-over-month
+4. Optimize spending habits
+
+## 🐛 Troubleshooting
+
+### "Module 'cryptography' not found"
+```bash
+pip install cryptography
+```
+
+### "Unable to decrypt expenses"
+**Possible causes:**
+- Wrong master password
+- Corrupted file
+- File modified externally
+
+**Solution:** Use backup file or start fresh
+
+### Forgot Master Password
+**Unfortunately:** No recovery option (zero-knowledge security)
+
+**You must:**
+1. Delete `master.key` and `expenses.json`
+2. Start fresh with new master password
+3. Manually re-enter data OR restore from backup
+
+### Data Not Saving
+**Check:**
+- Do you have write permissions?
+- Is disk full?
+- Is `expenses.json` read-only?
+
+## 🗺️ Roadmap
+
+**Completed ✅**
+- [x] Expense tracking
+- [x] Income tracking
+- [x] Budget management
+- [x] Analytics and trends
+- [x] Master password protection
+- [x] AES-128 encryption
+- [x] Data migration tool
+- [x] Financial dashboard
+
+**Future Enhancements 🚀**
+- [ ] Export to CSV/Excel
+- [ ] Generate PDF reports
+- [ ] Recurring expenses
+- [ ] Category customization
+- [ ] Multi-currency support
+- [ ] Cloud backup (zero-knowledge)
+- [ ] Mobile app
+- [ ] Receipt scanning (OCR)
+
+## 📝 Requirements
+
+```
+cryptography>=41.0.0
+```
+
+**Optional for development:**
+```
+pytest>=7.4.0  # For testing
+```
 
 ## 🤝 Contributing
 
-Contributions are welcome! Here's how you can help:
+Contributions welcome! Areas for contribution:
+- Additional analytics features
+- Export functionality
+- Custom categories
+- Receipt scanning
+- Multi-currency support
+- Testing coverage
 
-1. **Fork the repository**
-2. **Create a feature branch** (`git checkout -b feature/AmazingFeature`)
-3. **Commit your changes** (`git commit -m 'Add some AmazingFeature'`)
-4. **Push to the branch** (`git push origin feature/AmazingFeature`)
-5. **Open a Pull Request**
-
-### Areas for Contribution
-- Bug fixes
-- New features from the roadmap
-- Documentation improvements
-- Code optimization
-- Test coverage
-- UI/UX enhancements
-
-## 📝 License
+## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 👨‍💻 Contact
+## 🙏 Acknowledgments
 
-**Your Name**
-- GitHub: [@Kushal-00](https://github.com/Kushal-00)
+- **cryptography** library by Python Cryptographic Authority
+- Inspired by Mint, YNAB, and other personal finance tools
+- Built to demonstrate secure personal finance management
+
+## 👨‍💻 Author
+
+**Kushal Jain**
+- GitHub: [@KushalJain-00](https://github.com/KushalJain-00)
 - LinkedIn: [Kushal Jain](https://www.linkedin.com/in/kushal-jain-855293376)
 - Email: harshilkushal100@gmail.com
 
-## 🙏 Acknowledgments
+## ⚠️ Disclaimer
 
-- Built as part of a Python learning journey
-- Inspired by the need for simple, effective personal finance tracking
-- Thanks to the Python community for excellent documentation
+This application is provided as-is for personal use. While it implements industry-standard security practices, use at your own risk. For managing large amounts of money or critical financial data, consider professional financial management software.
 
 ## 📊 Project Stats
 
-- **Lines of Code**: ~735
-- **Functions**: 18
-- **Features**: 12
-- **Development Time**: 18 hours
-- **Status**: Production Ready
+- **Lines of Code:** ~970
+- **Features:** 13 major features
+- **Security Layers:** 5
+- **Categories:** 5 default (customizable)
+- **Development Time:** ~12 hours
+- **Status:** Production Ready
+
+## 🎓 Learning Resources
+
+**Concepts Demonstrated:**
+- File encryption/decryption
+- Password hashing vs encryption
+- Key derivation functions
+- Zero-knowledge architecture
+- Authenticated encryption
+- Data persistence
+- Budget algorithms
+- Financial analytics
+- CLI application design
+
+## ⭐ Support
+
+If you find this project helpful:
+- Star this repository ⭐
+- Share with friends
+- Report bugs via [Issues](https://github.com/KushalJain-00/personal_finance_tracker/issues)
+- Contribute improvements
 
 ---
 
-⭐ **Star this repo** if you find it helpful!
+**💰 Your finances. Encrypted. Organized. Always secure.** 💰
 
-🐛 **Found a bug?** Open an issue!
+*"The best time to start tracking your finances was yesterday. The second best time is now."*
 
-💡 **Have an idea?** Submit a feature request!
+---
+
+## 🔐 Security Notice
+
+**Never share your master password!**  
+**Never commit `expenses.json` or `master.key` to public repositories!**  
+**Always keep backups of your data!**
